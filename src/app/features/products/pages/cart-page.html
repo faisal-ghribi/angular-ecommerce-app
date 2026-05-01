@@ -1,0 +1,60 @@
+<app-navbar></app-navbar>
+
+<div class="cart-page">
+
+  <div class="pg-header">
+    <h2>Your Cart</h2>
+    <p>{{ cart.cartItems().length }} items in your cart</p>
+  </div>
+
+  <div class="layout">
+
+    <!-- Items -->
+    <div class="items">
+      <div class="cart-item" *ngFor="let item of cart.cartItems()">
+
+        <img class="item-img"
+          [src]="item.image || item.thumbnail"
+          [alt]="item.title"
+        />
+
+        <div class="item-info">
+          <div class="item-title">{{ item.title }}</div>
+          <div class="item-price">${{ item.price }}</div>
+          <div class="qty">
+            <button class="qty-btn" (click)="cart.decrease(item)">−</button>
+            <span class="qty-val">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="cart.increase(item)">+</button>
+          </div>
+        </div>
+
+        <button class="remove-btn" (click)="cart.remove(item)">
+          <i class="pi pi-times"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+      <div class="summary-title">Order Summary</div>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ cart.total().toFixed(2) }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+      <hr class="summary-divider" />
+      <div class="summary-total">
+        <span>Total</span>
+        <span>${{ cart.total().toFixed(2) }}</span>
+      </div>
+      <button class="btn-checkout">Checkout</button>
+      <button class="btn-clear" (click)="cart.clear()">Clear Cart</button>
+    </div>
+
+  </div>
+
+</div>

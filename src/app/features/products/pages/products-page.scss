@@ -1,0 +1,30 @@
+.page {
+  padding: 2rem;
+}
+
+/* SEARCH */
+input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+  outline: none;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}

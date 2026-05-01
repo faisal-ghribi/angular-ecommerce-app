@@ -1,0 +1,64 @@
+<app-navbar></app-navbar>
+
+<div class="details-page">
+
+  <div class="details-container" *ngIf="product">
+
+    <!-- LEFT: IMAGE -->
+    <div class="image-section">
+      <img
+        [src]="product.image"
+        (error)="onImageError($event)"
+      />
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="details-info">
+
+      <button class="btn btn-back" (click)="goBack()">
+        ← Back to Products
+      </button>
+
+      <h1 class="title">
+        {{ product.title }}
+      </h1>
+
+      <div class="meta">
+
+        <span class="category">
+          {{ product.category }}
+        </span>
+
+        <span class="rating">
+          ⭐ {{ product.rating?.rate || 0 }}
+          <small>({{ product.rating?.count || 0 }})</small>
+        </span>
+
+      </div>
+
+      <div class="price">
+        ${{ product.price }}
+      </div>
+
+      <p class="description">
+        {{ product.description }}
+      </p>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+
+        <button class="btn btn-cart" (click)="addToCart()">
+          🛒 Add to Cart
+        </button>
+
+        <button class="btn btn-view" (click)="goBack()">
+          Continue Shopping
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

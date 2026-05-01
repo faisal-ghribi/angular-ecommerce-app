@@ -1,0 +1,37 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="card-top">
+      <div class="logo-icon">🛍️</div>
+      <h2>Welcome back</h2>
+      <p>Login to your TechStore account</p>
+    </div>
+
+    <form (ngSubmit)="login()" [formGroup]="form">
+
+      <div class="field">
+        <label>Username</label>
+        <input
+          type="text"
+          formControlName="username"
+          placeholder="Enter username"
+        />
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+        />
+      </div>
+
+      <button class="btn-login" type="submit">Login</button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,116 @@
+.details-page {
+  padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+}
+
+/* CONTAINER */
+.details-container {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 50px;
+
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(15px);
+
+  padding: 35px;
+  border-radius: 22px;
+
+  box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+}
+
+/* IMAGE SECTION 🔥 */
+.image-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.image-section img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  transition: 0.3s;
+}
+
+.image-section img:hover {
+  transform: scale(1.05);
+}
+
+/* INFO */
+.details-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* TITLE */
+.title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* META */
+.meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.category {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.rating {
+  font-size: 13px;
+  color: #f59e0b;
+}
+
+/* PRICE 🔥 */
+.price {
+  font-size: 34px;
+  font-weight: bold;
+  color: #4f46e5;
+}
+
+/* DESCRIPTION */
+.description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6b7280;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* BUTTON IMPROVEMENTS 🔥 */
+.btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* RESPONSIVE 🔥 */
+@media (max-width: 900px) {
+  .details-container {
+    grid-template-columns: 1fr;
+  }
+
+  .image-section img {
+    max-height: 300px;
+  }
+}

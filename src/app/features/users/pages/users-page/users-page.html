@@ -1,0 +1,128 @@
+<app-navbar></app-navbar>
+
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="page-header__left">
+      <h2>Users Management</h2>
+      <p>Manage your users easily</p>
+    </div>
+
+    <button class="btn-primary" (click)="openAdd()">
+      <i class="pi pi-plus"></i>
+      Add User
+    </button>
+  </div>
+
+  <!-- SEARCH -->
+  <input
+    pInputText
+    placeholder="Search users..."
+    [ngModel]="search()"
+    (ngModelChange)="search.set($event)"
+  />
+
+  <!-- TABLE -->
+  <div class="data-table">
+
+    <div class="data-table__head">
+      <span></span>
+      <span>Name</span>
+      <span>Email</span>
+      <span>Actions</span>
+    </div>
+
+    <div
+      class="data-table__row"
+      *ngFor="let user of filteredUsers()"
+    >
+      <div class="avatar">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="user-name">{{ user.name }}</div>
+      <div class="user-email">{{ user.email }}</div>
+
+      <div class="row-actions">
+
+        <button class="action-btn action-btn--edit" (click)="openEdit(user)">
+          <i class="pi pi-pencil"></i> Edit
+        </button>
+
+        <button class="action-btn action-btn--delete" (click)="confirmDelete(user)">
+          <i class="pi pi-trash"></i> Delete
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- DIALOG -->
+ <p-dialog
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [modal]="true"
+  [style]="{ width: '420px' }"
+  [header]="isEdit() ? 'Edit User' : 'Add User'"
+>
+
+  <form class="dialog-form">
+
+    <!-- NAME -->
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input
+        id="name"
+        type="text"
+        pInputText
+        [(ngModel)]="form().name"
+        name="name"
+        placeholder="Enter full name"
+      />
+    </div>
+
+    <!-- EMAIL -->
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        type="email"
+        pInputText
+        [(ngModel)]="form().email"
+        name="email"
+        placeholder="example@email.com"
+      />
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="dialog-actions">
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="visible.set(false)"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="save()"
+      >
+        <i class="pi pi-check"></i>
+        {{ isEdit() ? 'Update' : 'Save User' }}
+      </button>
+
+    </div>
+
+  </form>
+
+</p-dialog>

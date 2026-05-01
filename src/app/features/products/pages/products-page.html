@@ -1,0 +1,18 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+
+  <input
+    type="text"
+    placeholder="Search products..."
+    [formControl]="searchControl"
+  />
+
+  <div class="grid">
+    <app-product-card
+      *ngFor="let product of filteredProducts()"
+      [product]="product">
+    </app-product-card>
+  </div>
+
+</div>
